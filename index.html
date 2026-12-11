@@ -1033,32 +1033,14 @@ const searchBand=()=>`<div class="sband"><form class="sbox" id="sform" role="sea
 
 function vInicio(){
   resetF(null);
-  const conf=[["vestuario","Vestuario","Ropa interior y pijamas que encuentras en almacenes de grandes superficies.","#confeccion-vestuario","ph-in"],
-    ["deco","Deco","Paneles de cortina listos para colgar, manteles y toldillos.","#confeccion-deco","ph-cortdeco"],
-    ["servicios","Servicios de confección","Paquete completo de vestuario y decoración para grandes superficies, distribuidores y licitaciones.","#confeccion-servicios","sw-conf"]];
   return `
   <h1 class="sr">Rascheltex: telas y confección textil en Colombia</h1>
   <section class="frame">
     <div class="nhero hero-tex" role="img" aria-label="Detalle de tela de cortina en azul claro"></div>
     <nav class="hsplit" aria-label="Secciones principales">
-      <a href="#home-telas"><span class="eyebrow">Telas</span><b>Telas</b><span>Decoración · Industria · Moda</span></a>
-      <a href="#home-confeccion"><span class="eyebrow">Confección</span><b>Confección</b><span>Vestuario · Deco · Servicios de confección</span></a>
+      <a href="#telas"><span class="eyebrow">Telas</span><b>Telas</b><span>Decoración · Industria · Moda</span></a>
+      <a href="#confeccion"><span class="eyebrow">Confección</span><b>Confección</b><span>Vestuario · Deco · Servicios de confección</span></a>
     </nav>
-  </section>
-  <section class="wrap sec prods" id="home-telas" aria-labelledby="prodH" style="scroll-margin-top:24px">
-    <h2 id="prodH" class="prods-t">Telas</h2>
-    <div class="pcats">${Object.entries(TREE.telas).map(([k,v])=>{const pick={decoracion:["jardin-japones",0],industria:["opalina-50",0],moda:["caricia",0]}[k];const s=P.find(p=>p.id===pick[0])||P.find(p=>p.line===k);const ph={industria:"tela1"}[k]||s.photo; // Industria usa la foto de detalle de tela
-      return `<div class="pcat"><a class="pimg${ph?" "+FOTOS[ph].cls:""}" href="#telas-${k}" aria-label="${v.name}" ${ph?"":`style="${bgi(img(s,pick[1],640))}"`}></a>
-        <h3><a href="#telas-${k}">${v.name}</a></h3><p>${v.blurb}</p>
-        <ul>${v.uses.map(u=>`<li><a href="#telas-${k}" data-use="${esc(u)}">${u}</a></li>`).join("")}</ul>
-        <a class="link" href="#telas-${k}">Ver ${v.name.toLowerCase()}</a></div>`}).join("")}</div>
-  </section>
-  <section class="wrap sec prods" id="home-confeccion" aria-labelledby="confH" style="scroll-margin-top:24px;padding-top:0">
-    <h2 id="confH" class="prods-t">Confección</h2>
-    <div class="pcats">${conf.map(([k,t,d,h,cls])=>`<div class="pcat"><a class="pimg ${cls}" href="${h}" aria-label="${t}"></a>
-        <h3><a href="${h}">${t}</a></h3><p>${d}</p>
-        <ul>${(TREE.confeccion[k].uses).map(u=>`<li><a href="${k==="deco"?"#deco-"+slug(u):h}">${u}</a></li>`).join("")}</ul>
-        <a class="link" href="${h}">Ver ${t.toLowerCase()}</a></div>`).join("")}</div>
   </section>`;
 }
 
@@ -1588,11 +1570,6 @@ function buildMenus(){
   $("#sbtn").onclick=e=>{e.preventDefault();if(location.hash!=="#inicio"&&location.hash!=="")location.hash="inicio";setTimeout(()=>{const q=$("#q");q&&(q.scrollIntoView({block:"center"}),q.focus());},60);};
 }
 let PENDING_USE=null,PENDING_Q=null,PENDING_TIPO=null;
-function bindHome(){
-  /* Los accesos "Telas" y "Confección" bajan a su sección sin cambiar la ruta */
-  document.querySelector(".hsplit").addEventListener("click",e=>{const a=e.target.closest("a");if(!a)return;e.preventDefault();document.querySelector(a.getAttribute("href")).scrollIntoView({behavior:"smooth"});});
-  document.querySelector(".pcats").addEventListener("click",e=>{const a=e.target.closest("a[data-use]");if(a)PENDING_USE=a.dataset.use;});
-}
 
 /* ====== HERO: malla raschel animada ====== */
 /* ====== HERO: cortina jacquard drapeada (ilustración) ====== */
@@ -1628,7 +1605,7 @@ function route(){
   document.querySelectorAll(".nav [data-nav]").forEach(a=>a.classList.toggle("on",h.startsWith(a.dataset.nav)));
   $("#btnProd").classList.toggle("on",/^(telas|confeccion|deco-|p-|c-)/.test(h));
   let after=null;
-  if(h==="inicio"||h===""){app.innerHTML=vInicio();after=bindHome;}
+  if(h==="inicio"||h===""){app.innerHTML=vInicio();}
   else if(h==="telas"||h.startsWith("telas-")){const l=h.split("-")[1]||null;const L=TREE.telas[l]?l:null;if(PENDING_USE||PENDING_Q||PENDING_TIPO){resetF(L);if(PENDING_USE)F.uses.add(PENDING_USE);if(PENDING_TIPO)F.tipos.add(PENDING_TIPO);if(PENDING_Q)F.q=PENDING_Q;PENDING_USE=PENDING_Q=PENDING_TIPO=null;}app.innerHTML=vTelas(L);after=bindTelas;}
   else if(h.startsWith("p-")){const p=P.find(x=>x.id===h.slice(2));if(p&&p.use!==USO_CATALOGO){PENDING_USE=p.use;location.hash="#telas-"+p.line;return;}
     if(p){app.innerHTML=vFicha(p);after=bindFicha;}else{location.hash="#telas";return;}}
@@ -1641,7 +1618,7 @@ function route(){
   else if(h==="nosotros"){app.innerHTML=vNosotros();after=bindGal;}
   else if(h==="contacto"){app.innerHTML=vContacto();after=bindContacto;}
   else if(h==="politicas"){app.innerHTML=vPoliticas();}
-  else{app.innerHTML=vInicio();after=bindHome;}
+  else{app.innerHTML=vInicio();}
   if(!h.startsWith("deco-"))window.scrollTo(0,0);
   const h1=app.querySelector("h1:not(.sr)"),nombre={nosotros:"Quiénes somos"}[h]||(h1&&h1.textContent.trim());
   document.title=nombre?`${nombre} · Rascheltex`:"Rascheltex · Telas y confección textil en Colombia";
