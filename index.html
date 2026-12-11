@@ -460,7 +460,6 @@ main{min-height:60vh}
 .hsplit a+a{border-left:1px solid var(--line)}
 .hsplit a:hover{background:var(--line-2)}
 .hsplit b{font-size:clamp(26px,3vw,38px);font-weight:300;letter-spacing:.04em}
-.hsplit span:last-child{color:var(--ink-2);font-size:15px}
 @media (max-width:600px){.hsplit{grid-template-columns:1fr}.hsplit a+a{border-left:0;border-top:1px solid var(--line)}}
 .pcat .pimg.sw-conf{background:#E2DBD3 url(img/confeccion.jpg) center/contain no-repeat}
 .pcat .pimg.ph-in{background:#D9D9D7 url(img/algodon-lycra-gris.jpg) center/cover no-repeat}
@@ -604,7 +603,6 @@ main{min-height:60vh}
 const NOS_IMG="img/planta/nosotros.jpg";
 const PLANTA=[["Estampado de telas","img/planta/estampado-de-telas.jpg"],["Tejido en máquina Raschel","img/planta/tejido-en-maquina-raschel.jpg"],["Tejido circular de algodón","img/planta/tejido-circular-de-algodon.jpg"],["Revisión de tela estampada","img/planta/revision-de-tela-estampada.jpg"],["Bobinas de hilo en planta","img/planta/bobinas-de-hilo-en-planta.jpg"]];
 /* ====== CONFIGURACIÓN ====== */
-const WHATSAPP = ""; // Pendiente: número de ventas (código país + número, sin +), ej. 573001234567
 const TIENDAS = [["Éxito","img/tiendas/exito.png"],["Olímpica","img/tiendas/olimpica.jpg"],["Almacenes Only","img/tiendas/only.png"],["Los 3 Elefantes","img/tiendas/tres-elefantes.jpg"]]; // Grandes superficies donde se encuentran los productos terminados
 
 /* ====== COLORES: abreviaturas del ERP → nombre y tono ====== */
@@ -652,8 +650,8 @@ const plain=(code,name,hex)=>({code,label:name,bg:hex,fg:[shade(hex,-0.14)]});
 const TREE = {
   telas:{
     decoracion:{name:"Decoración",uses:["Telas Cortinas","Tela Toldillo"],blurb:"Velos, muselinas, opalinas y jacquard para cortinas; bases para toldillos."},
-    industria:{name:"Industria",uses:["Telas Colchoneras","Mallas Industriales","Mallas Esponjilla","Tapicería"],blurb:"Soluciones técnicas para colchonería, recubrimientos y tapicería, con peso controlado."},
-    moda:{name:"Moda",uses:["Algodón Lycra","Microfibra","Tull","Encajes","Mallas (vestuario)"],blurb:"Tejidos para confección de ropa interior, deportiva y exterior."}
+    industria:{name:"Industria",uses:["Telas Colchoneras","Mallas Industriales","Malla ropa deportiva","Mallas Esponjilla","Tapicería"],blurb:"Soluciones técnicas para colchonería, recubrimientos y tapicería, con peso controlado."},
+    moda:{name:"Moda",uses:["Algodón Lycra","Microfibra","Tull","Encajes"],blurb:"Tejidos para confección de ropa interior, deportiva y exterior."}
   },
   confeccion:{
     vestuario:{name:"Vestuario",uses:["Ropa Interior","Pijamas"]},
@@ -876,7 +874,7 @@ P.filter(p=>p.use==="Algodón Lycra").forEach(p=>p.photo="lycra");
 add({line:"moda",use:"Microfibra",base:"Microfibra",name:"Microfibra",comp:"Poliéster · spandex",width:"160 cm",yield:"Pendiente",pattern:"microfibra",usos:["interior","deportiva"],desc:"Punto liso de tacto frío y mano suave, para ropa interior y deportiva.",colors:[plain("—","Negro","#2A2A2D"),plain("—","Piel","#E2C2A6"),plain("—","Blanco","#F4F3EF")]});
 add({line:"moda",use:"Tull",base:"Tull",name:"Tull",comp:"100% poliéster",width:"148 cm",yield:"Pendiente",pattern:"tull",usos:["interior","exterior"],desc:"Tull fino para forros, transparencias y aplicaciones en lencería.",colors:[plain("—","Negro","#2A2A2D"),plain("—","Blanco","#F4F3EF"),plain("—","Piel","#E2C2A6")]});
 add({line:"moda",use:"Encajes",base:"Encaje",name:"Encajes",comp:"100% poliéster",width:"Tira de 1,4 a 6,9 cm",weight:"1,4 – 6,9 g",yield:"—",pattern:"encaje",usos:["interior"],desc:"Más de 10 referencias de encaje en tira para lencería y acabados.",colors:[plain("—","Negro","#2A2A2D"),plain("—","Blanco","#F4F3EF"),plain("—","Vinotinto","#6D1F2E")]});
-const md=(name,width,gsm,yld)=>add({line:"moda",use:"Mallas (vestuario)",base:"Malla deportiva",name,comp:"100% poliéster",width,weight:gsm,yield:yld,pattern:"malla",usos:["deportiva"],desc:"Malla transpirable para prendas deportivas, uniformes y forros.",colors:[plain("—","Azul rey","#2446A8"),plain("—","Negro","#2A2A2D"),plain("—","Blanco","#F4F3EF")]});
+const md=(name,width,gsm,yld)=>add({line:"industria",use:"Malla ropa deportiva",base:"Malla deportiva",name,comp:"100% poliéster",width,weight:gsm,yield:yld,pattern:"malla",usos:["deportiva"],desc:"Malla transpirable para prendas deportivas, uniformes y forros.",colors:[plain("—","Azul rey","#2446A8"),plain("—","Negro","#2A2A2D"),plain("—","Blanco","#F4F3EF")]});
 md("Malla Dep SL","150 cm ± 2%","39 g/m² ± 3 g","17 m/kg ± 7%");md("Malla Dep Nº1","150 cm ± 2%","60 g/m² ± 5 g","10,93 m/kg ± 7%");md("Malla Dep Nº2","150 cm ± 2%","122 g/m² ± 5 g","5,25 m/kg ± 7%");md("Malla Dep Nº3","148 cm ± 2%","75 – 84 g/m² ± 5 g","8 – 9 m/kg ± 5%");
 
 P.filter(p=>p.use==="Tela Toldillo").forEach(p=>p.photo="toldillo");
@@ -1012,7 +1010,6 @@ const icoCare=k=>`<span class="ic care-i" role="img" aria-label="${ICON[k][0]}" 
 /* ====== UTILIDADES ====== */
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const wa=msg=>`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`;
 const LINE_NAME={decoracion:"Decoración",industria:"Industria",moda:"Moda"};
 const COLOR_FAM=[["Blancos","#F4F3EF",h=>lum(h)>.9],["Crudos y cremas","#EEE2C6",h=>lum(h)>.8&&lum(h)<=.9],["Grises","#9A9C9F",h=>sat(h)<.12&&lum(h)>.25&&lum(h)<=.8],["Oscuros","#2A2A2D",h=>lum(h)<=.25],["Tierras","#6E4B34",h=>sat(h)>=.12&&hue(h)<50&&lum(h)<=.8],["Color","#2FA0A4",h=>sat(h)>=.12&&hue(h)>=50&&lum(h)<=.8]];
 function rgb(h){const n=parseInt(h.slice(1),16);return[(n>>16)/255,(n>>8&255)/255,(n&255)/255];}
@@ -1038,8 +1035,8 @@ function vInicio(){
   <section class="frame">
     <div class="nhero hero-tex" role="img" aria-label="Detalle de tela de cortina en azul claro"></div>
     <nav class="hsplit" aria-label="Secciones principales">
-      <a href="#telas"><span class="eyebrow">Telas</span><b>Telas</b><span>Decoración · Industria · Moda</span></a>
-      <a href="#confeccion"><span class="eyebrow">Confección</span><b>Confección</b><span>Vestuario · Deco · Servicios de confección</span></a>
+      <a href="#telas"><span class="eyebrow">Telas</span><b>Telas</b></a>
+      <a href="#confeccion"><span class="eyebrow">Confección</span><b>Confección</b></a>
     </nav>
   </section>`;
 }
@@ -1071,7 +1068,9 @@ function vTelas(line){
   const usos=line?TREE.telas[line].uses:[],sel=F.uses.size===1&&usos.includes([...F.uses][0])?[...F.uses][0]:null;
   const buscando=!line&&!!F.q.trim();
   /* Cada uso muestra su portada; solo las telas de cortina llevan además el catálogo. */
-  const bloque=u=>u===USO_CATALOGO?useIntro(u)+catalogBlock():useIntro(u);
+  const bloque=u=>u===USO_CATALOGO?useIntro(u)+catalogBlock()
+    :u==="Tela Toldillo"?useIntro(u)+`<div class="grid" style="margin-bottom:clamp(32px,4vw,48px)">${P.filter(p=>p.use===u).map(card).join("")}</div>`
+    :useIntro(u);
   const conCatalogo=buscando||(line&&(sel?sel===USO_CATALOGO:usos.includes(USO_CATALOGO)));
   const cuerpo=buscando?catalogBlock()
     :sel?bloque(sel)
@@ -1085,12 +1084,13 @@ function vTelas(line){
   <div class="wrap tl-body">${cuerpo}</div>`;
 }
 /* Introducción que aparece sobre el catálogo cuando se filtra un solo uso (por ahora, Tapicería). */
-/* Único uso de telas que muestra catálogo y fichas. Los demás solo muestran su portada. */
+/* Telas Cortinas muestra catálogo con filtros; Tela Toldillo, sus telas. Solo esas dos tienen fichas. Los demás usos solo muestran su portada. */
 const USO_CATALOGO="Telas Cortinas";
+const USOS_CON_FICHA=["Telas Cortinas","Tela Toldillo"];
 const USE_INTRO={
   "Telas Cortinas":{h:"Telas para cortina en velos, muselinas, opalinas y jacquard",
     lead:"Telas lisas, estampadas, bordadas y jacquard tejidas en nuestra planta, en anchos que cubren ventanales grandes sin uniones. Cada tela tiene su ficha con colores y referencias.",
-    alt:"Detalle de tela de cortina en azul claro",cuenta:"telas para cortina",colores:"suma",cta:"Cotizar telas de cortina"},
+    alt:"Detalle de tela de cortina en azul claro",facts:[]},
   "Tela Toldillo":{h:"Tul para toldillo en nueve colores",
     lead:"Tejido de malla fina de poliéster para toldillos. Se produce en blanco, crema, celeste, rosado, verde menta, amarillo, azul rey, curuba y lila.",
     alt:"Toldillo de tul amarillo colgado sobre una cama",cuenta:"telas de tul",mas:[["9","colores"]],cta:"Cotizar tela para toldillo"},
@@ -1118,7 +1118,7 @@ const USE_INTRO={
   "Encajes":{h:"Encajes en tira para lencería y acabados",
     lead:"Más de 10 referencias de encaje en tira, en anchos de 1,4 a 6,9 cm, para rematar ropa interior, pijamas y otras prendas.",
     antes:[["10+","referencias de encaje"],["1,4–6,9","cm de ancho de tira"]],cta:"Cotizar encajes"},
-  "Mallas (vestuario)":{h:"Mallas deportivas transpirables para prendas y forros",
+  "Malla ropa deportiva":{h:"Mallas deportivas transpirables para prendas y forros",
     lead:"Mallas de poliéster en cuatro gramajes, de la más liviana a la más firme, para prendas deportivas, uniformes y forros.",
     cuenta:"mallas deportivas",cta:"Cotizar mallas deportivas"}
 };
@@ -1129,7 +1129,7 @@ function introBanner({eyebrow,h,lead,facts,btns,photo,alt}){
       <h2 class="cl-h">${h}</h2>
       <p class="cl-lead">${lead}</p>
       ${facts.length?`<div class="mt-forms num" style="--n:${facts.length}">${facts.map(([b,t])=>`<div><b>${b}</b><span>${t}</span></div>`).join("")}</div>`:""}
-      <div class="btns">${btns.map(([href,t,ghost,uso])=>`<a class="btn${ghost?" ghost":""}" href="${href}"${uso?` data-use="${esc(uso)}"`:""}>${t}</a>`).join("")}</div>
+      ${btns.length?`<div class="btns">${btns.map(([href,t,ghost,uso])=>`<a class="btn${ghost?" ghost":""}" href="${href}"${uso?` data-use="${esc(uso)}"`:""}>${t}</a>`).join("")}</div>`:""}
     </div>
     <div class="mt-ph" role="img" aria-label="${esc(alt)}" style="background-image:url(${FOTOS[photo].url})"></div>
   </div>`;
@@ -1149,7 +1149,7 @@ function useIntro(u,verCatalogo){
     ...(it.colores==="suma"?[[ts.reduce((n,p)=>n+p.colors.length,0),"colores"]]:it.colores==="unicos"&&ts.length>1?[[colores,"colores"]]:[]),
     ...(it.mas||[])].slice(0,4);
   const cotizar=["#contacto",it.cta||`Cotizar telas de ${esc(u.toLowerCase())}`];
-  const btns=u!==USO_CATALOGO?[cotizar]:verCatalogo?[[`#telas-${ts[0].line}`,`Ver las ${ts.length} telas de cortina`,false,u],[...cotizar,true]]:[cotizar,["#deco-cortinas","Cortinas a la medida",true]];
+  const btns=u!==USO_CATALOGO?[cotizar]:verCatalogo?[[`#telas-${ts[0].line}`,`Ver las ${ts.length} telas de cortina`,false,u]]:[];
   return introBanner({eyebrow:`${esc(LINE_NAME[ts[0].line])} · ${esc(u)}`,h:it.h,lead:it.lead,photo:it.photo||ts[0].photo,alt:it.alt||"Detalle de tela",facts,btns});
 }
 /* Introducción de la página de cada línea de telas (por ahora, Moda). */
@@ -1157,7 +1157,7 @@ function lineIntro(line){
   if(line!=="moda")return "";
   const ts=P.filter(p=>p.line===line),nuevas=ts.filter(p=>p.isNew).length;
   return introBanner({eyebrow:"Telas · Moda",h:"Tejidos para ropa interior, pijamas y ropa deportiva",
-    lead:"Algodón lycra, microfibra, tull, encajes y mallas, tejidos y teñidos en nuestra planta. Telas con elongación y buena recuperación para prendas ajustadas, y bases livianas para forros y ropa deportiva. Si además necesitas la prenda terminada, la confeccionamos con el paquete completo.",
+    lead:"Algodón lycra, microfibra, tull y encajes, tejidos y teñidos en nuestra planta. Telas con elongación y buena recuperación para prendas ajustadas, y bases livianas para forros y ropa deportiva. Si además necesitas la prenda terminada, la confeccionamos con el paquete completo.",
     photo:"lycra",alt:"Detalle de tejido de algodón lycra gris jaspeado",
     facts:[[ts.length,"telas de moda"],[TREE.telas[line].uses.length,"tipos de tejido"],[rango(numsOf(ts,"width")),"cm de ancho"],[nuevas,nuevas===1?"novedad":"novedades"]],
     btns:[["#confeccion-servicios","Ver paquete completo"],["#contacto","Cotizar telas",true]]});
@@ -1276,11 +1276,7 @@ function decoCortinas(){
   const tc=P.filter(p=>p.use==="Telas Cortinas");
   const colores=tc.reduce((s,p)=>s+p.colors.length,0);
   const anchoMax=Math.max(...tc.map(p=>parseFloat(p.width)||0))/100;
-  const TIPOS_C=["Estampadas","Lisas","Bordadas","Bordadas y estampadas","Jacquard"];
-  const DESC={"Estampadas":"Diseños florales, gráficos y de temporada","Lisas":"Brillantina, opalina, XTX y muselina","Bordadas":"Muselinas y Decorísima con bordado","Bordadas y estampadas":"La nueva colección 2026","Jacquard":"Diseño tejido, cortina semipesada"};
-  const tipos=TIPOS_C.map(t=>[t,tc.filter(p=>p.tipo===t).length]).filter(x=>x[1]);
   const fmt=v=>v.toFixed(2).replace(".",",");
-  const paneles=PC.filter(p=>p.cat==="cortinas");
   /* Tipos de colgado con su foto (img/colgados/) */
   const COLGADOS=[
     ["Clásico","La varilla pasa por una jareta cosida en la parte superior de la tela.","img/colgados/clasico.jpg","Cortina de velo blanco con colgado clásico: la varilla pasa por una jareta en la parte superior"],
@@ -1297,16 +1293,12 @@ function decoCortinas(){
           <div><b>${fmt(anchoMax)} m</b><span>de ancho, sin uniones</span></div>
           <div><b>3</b><span>colgados: clásico, loops o aros</span></div>
         </div>
-        <div class="btns"><a class="btn" href="#telas-decoracion" data-use="Telas Cortinas">Ver telas de cortina</a><a class="btn ghost" href="#contacto">Cotizar confección</a></div>
+        <div class="btns"><a class="btn" href="#telas-decoracion" data-use="Telas Cortinas">Ver telas de cortina</a></div>
       </div>
       <div class="mt-ph cort" role="img" aria-label="Cortinas de velo blanco en un ventanal amplio con luz natural"></div>
     </div>
     <div class="cl-sub"><h3>Tipos de colgado</h3></div>
     <div class="colg">${COLGADOS.map(([t,d,src,alt])=>`<figure><img src="${src}" alt="${alt}" loading="lazy" width="1200" height="800"><figcaption><b>${t}</b><span>${d}</span></figcaption></figure>`).join("")}</div>
-    ${paneles.length?`<div class="cl-sub"><h3>Nuestros paneles</h3><span class="n" style="color:var(--stone)">${paneles.length} ${paneles.length===1?"producto":"productos"}</span></div>
-    <div class="grid">${paneles.map(cardC).join("")}</div>`:""}
-    <div class="cl-sub"><h3>Explora las telas por tipo</h3><a class="link" href="#telas-decoracion" data-use="Telas Cortinas">Ver las ${tc.length} telas</a></div>
-    <div class="cl-types">${tipos.map(([t,n])=>`<a href="#telas-decoracion" data-use="Telas Cortinas" data-tipo="${t}"><b>${t}</b><span>${DESC[t]||""}</span><span>${n} ${n===1?"tela":"telas"}</span><em>Ver telas</em></a>`).join("")}</div>
   </section>`;
 }
 function decoManteles(){
@@ -1527,15 +1519,8 @@ function bindGal(){
   document.onkeydown=e=>{if(lb.hidden)return;if(e.key==="Escape")lb.hidden=true;if(e.key==="ArrowRight")show(cur+1);if(e.key==="ArrowLeft")show(cur-1);};
 }
 function vContacto(){return `<div class="wrap"><nav class="crumbs"><a href="#inicio">Inicio</a>/<span>Contacto</span></nav>
-  <div class="page"><div><h1>Contacto</h1><p style="margin-top:16px;color:var(--ink-2)">Escríbenos. El formulario abre WhatsApp con tu mensaje listo para enviar.</p>
-    <div class="cinfo" style="margin-top:32px"><div><span>WhatsApp ventas</span><b>${WHATSAPP?`<span class="mono">+${WHATSAPP}</span>`:"Pendiente"}</b></div><div class="col"><span>Para ventas</span><b><a href="mailto:servicioalcliente@rascheltex.com.co">servicioalcliente@rascheltex.com.co</a></b></div><div class="col"><span>Para asuntos regulatorios, asuntos varios o para trabajar con nosotros</span><b><a href="mailto:talento_humano@rascheltex.com.co">talento_humano@rascheltex.com.co</a></b></div></div></div>
-  <form class="form" id="cform">
-    <div class="two"><label for="fn">Nombre<input id="fn" required autocomplete="name"></label><label for="fe">Empresa<input id="fe" autocomplete="organization"></label></div>
-    <div class="two"><label for="fc">Ciudad<input id="fc"></label><label for="fi">Me interesa<select id="fi"><option>Telas de decoración</option><option>Telas industriales</option><option>Telas de moda</option><option>Confección de vestuario · paquete completo</option><option>Confección deco</option><option>Otro</option></select></label></div>
-    <label for="fm">Mensaje<textarea id="fm" required placeholder="Referencia, color, cantidad aproximada…"></textarea></label>
-    <div><button class="btn wa" type="submit">Enviar por WhatsApp</button></div>
-    <p id="fok" hidden style="color:var(--ink-2)"></p>
-  </form></div>
+  <div class="page"><div><h1>Contacto</h1><p style="margin-top:16px;color:var(--ink-2)">Escríbenos al correo que corresponda y te respondemos.</p></div>
+    <div class="cinfo"><div class="col"><span>Para ventas</span><b><a href="mailto:servicioalcliente@rascheltex.com.co">servicioalcliente@rascheltex.com.co</a></b></div><div class="col"><span>Para asuntos regulatorios, asuntos varios o para trabajar con nosotros</span><b><a href="mailto:talento_humano@rascheltex.com.co">talento_humano@rascheltex.com.co</a></b></div></div></div>
   <section class="sec split" id="donde-comprar" style="padding-top:0;align-items:start;border-top:1px solid var(--line)">
     <div><span class="eyebrow">Dónde comprar</span><h2>Punto de venta</h2>
       <p>Tenemos punto de venta propio en Bogotá, donde encuentras nuestras telas y productos terminados.</p>
@@ -1544,12 +1529,6 @@ function vContacto(){return `<div class="wrap"><nav class="crumbs"><a href="#ini
       <p>Cortinas, manteles, toldillos, ropa interior y pijamas Rascheltex se encuentran en almacenes de grandes superficies:</p>
       <ul class="stores">${TIENDAS.map(([t,l])=>`<li><img src="${l}" alt="${t}" loading="lazy"></li>`).join("")}</ul></div>
   </section></div>`;}
-function bindContacto(){$("#cform").addEventListener("submit",e=>{e.preventDefault();const v=id=>$("#"+id).value.trim();
-  const msg=`Hola Rascheltex, soy ${v("fn")}${v("fe")?" de "+v("fe"):""}${v("fc")?" ("+v("fc")+")":""}. Me interesa: ${v("fi")}. ${v("fm")}`;
-  if(!WHATSAPP){const ok=$("#fok");ok.hidden=false;ok.textContent="El número de WhatsApp de ventas está pendiente. Muy pronto podrás enviarnos tu mensaje por aquí.";return;}
-  const a=document.createElement("a");a.href=wa(msg);a.target="_blank";a.rel="noopener";document.body.appendChild(a);a.click();a.remove();
-  const ok=$("#fok");ok.hidden=false;ok.innerHTML=`Si WhatsApp no se abrió, <a href="${wa(msg)}" target="_blank" rel="noopener">abre el mensaje aquí</a>.`;});}
-
 function vPoliticas(){const S=[["Pedidos y cantidades mínimas","Pendiente: mínimo por referencia (metros o kilos), múltiplos de venta y tiempos de producción."],["Muestras","Pendiente: si las muestras tienen costo, tamaño y tiempo de envío."],["Envíos","Pendiente: ciudades con cobertura, transportadoras, costos y tiempos."],["Cambios y devoluciones","Pendiente: plazos, condiciones y tolerancias de color y ancho (las fichas indican ± 2% en ancho)."],["Tratamiento de datos personales","Pendiente: política conforme a la Ley 1581 de 2012 y el Decreto 1377 de 2013."],["Términos de uso del sitio","Pendiente."]];
   return `<div class="wrap"><nav class="crumbs"><a href="#inicio">Inicio</a>/<span>Políticas</span></nav><div class="page"><div><h1>Políticas</h1></div><div class="acc">${S.map(([t,b],i)=>`<details ${i?"":"open"}><summary>${t}</summary><div class="in"><p class="ph">${b}</p></div></details>`).join("")}</div></div></div>`;}
 
@@ -1607,7 +1586,7 @@ function route(){
   let after=null;
   if(h==="inicio"||h===""){app.innerHTML=vInicio();}
   else if(h==="telas"||h.startsWith("telas-")){const l=h.split("-")[1]||null;const L=TREE.telas[l]?l:null;if(PENDING_USE||PENDING_Q||PENDING_TIPO){resetF(L);if(PENDING_USE)F.uses.add(PENDING_USE);if(PENDING_TIPO)F.tipos.add(PENDING_TIPO);if(PENDING_Q)F.q=PENDING_Q;PENDING_USE=PENDING_Q=PENDING_TIPO=null;}app.innerHTML=vTelas(L);after=bindTelas;}
-  else if(h.startsWith("p-")){const p=P.find(x=>x.id===h.slice(2));if(p&&p.use!==USO_CATALOGO){PENDING_USE=p.use;location.hash="#telas-"+p.line;return;}
+  else if(h.startsWith("p-")){const p=P.find(x=>x.id===h.slice(2));if(p&&!USOS_CON_FICHA.includes(p.use)){PENDING_USE=p.use;location.hash="#telas-"+p.line;return;}
     if(p){app.innerHTML=vFicha(p);after=bindFicha;}else{location.hash="#telas";return;}}
   else if(h.startsWith("c-")){const p=PC.find(x=>x.id===h.slice(2));if(p&&p.cat==="toldillos"){location.hash="#deco-toldillos";return;}
     if(p){app.innerHTML=vFichaC(p);after=bindFicha;}else{location.hash="#confeccion-deco";return;}}
@@ -1616,7 +1595,7 @@ function route(){
   else if(h==="confeccion-servicios"){app.innerHTML=vServicios();}
   else if(h.startsWith("confeccion")){app.innerHTML=vConfeccion();}
   else if(h==="nosotros"){app.innerHTML=vNosotros();after=bindGal;}
-  else if(h==="contacto"){app.innerHTML=vContacto();after=bindContacto;}
+  else if(h==="contacto"){app.innerHTML=vContacto();}
   else if(h==="politicas"){app.innerHTML=vPoliticas();}
   else{app.innerHTML=vInicio();}
   if(!h.startsWith("deco-"))window.scrollTo(0,0);
