@@ -455,6 +455,13 @@ main{min-height:60vh}
 .hero-ph{background-image:url(img/portada-video.jpg);background-position:center 30%}
 /* Portada del inicio: textura de tela */
 .hero-tex{background:#DCE6EF url(img/tela-cortina.jpg) center 45%/cover no-repeat}
+.hsplit{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-top:0;background:var(--surface)}
+.hsplit a{display:grid;gap:6px;padding:clamp(20px,3vw,36px) clamp(20px,4vw,48px);text-decoration:none;transition:background .2s}
+.hsplit a+a{border-left:1px solid var(--line)}
+.hsplit a:hover{background:var(--line-2)}
+.hsplit b{font-size:clamp(26px,3vw,38px);font-weight:300;letter-spacing:.04em}
+.hsplit span:last-child{color:var(--ink-2);font-size:15px}
+@media (max-width:600px){.hsplit{grid-template-columns:1fr}.hsplit a+a{border-left:0;border-top:1px solid var(--line)}}
 .pcat .pimg.sw-conf{background:#E2DBD3 url(img/confeccion.jpg) center/contain no-repeat}
 .pcat .pimg.ph-in{background:#D9D9D7 url(img/algodon-lycra-gris.jpg) center/cover no-repeat}
 .pcat .pimg.ph-cortdeco{background:#E8DFD2 url(img/cortinas-deco.jpg) 70% center/cover no-repeat}
@@ -1033,6 +1040,10 @@ function vInicio(){
   <h1 class="sr">Rascheltex: telas y confección textil en Colombia</h1>
   <section class="frame">
     <div class="nhero hero-tex" role="img" aria-label="Detalle de tela de cortina en azul claro"></div>
+    <nav class="hsplit" aria-label="Secciones principales">
+      <a href="#home-telas"><span class="eyebrow">Telas</span><b>Telas</b><span>Decoración · Industria · Moda</span></a>
+      <a href="#home-confeccion"><span class="eyebrow">Confección</span><b>Confección</b><span>Vestuario · Deco · Servicios de confección</span></a>
+    </nav>
   </section>
   <section class="wrap sec prods" id="home-telas" aria-labelledby="prodH" style="scroll-margin-top:24px">
     <h2 id="prodH" class="prods-t">Telas</h2>
@@ -1578,6 +1589,8 @@ function buildMenus(){
 }
 let PENDING_USE=null,PENDING_Q=null,PENDING_TIPO=null;
 function bindHome(){
+  /* Los accesos "Telas" y "Confección" bajan a su sección sin cambiar la ruta */
+  document.querySelector(".hsplit").addEventListener("click",e=>{const a=e.target.closest("a");if(!a)return;e.preventDefault();document.querySelector(a.getAttribute("href")).scrollIntoView({behavior:"smooth"});});
   document.querySelector(".pcats").addEventListener("click",e=>{const a=e.target.closest("a[data-use]");if(a)PENDING_USE=a.dataset.use;});
 }
 
