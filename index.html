@@ -1279,7 +1279,6 @@ function vFichaC(p){
 
 function serviciosCuerpo(){
   const pasos=[["Contáctanos",`Escríbenos a <a href="mailto:servicioalcliente@rascheltex.com.co">servicioalcliente@rascheltex.com.co</a> detallando tus requerimientos.`],["Respuesta","Te responderemos para explorar los detalles de tus necesidades."],["Cotización","Te enviaremos una cotización y los términos del negocio."],["Muestras","Si la cotización es aceptada, haremos muestras de los artículos solicitados."],["Orden de compra","Una vez aprobada la muestra, generaremos una orden de compra detallada."],["Producción","Pasamos a hacer la producción de acuerdo con la orden de compra."],["Auditorías","Una vez completada la producción, agendaremos auditorías."],["Entrega","Te hacemos llegar tu pedido hasta tu puerta."]];
-  const need=["Producto: prenda (dama, hombre o niño) o artículo de decoración","Cantidad aproximada por referencia y color","Tallas o medidas","Tela o color de referencia, del catálogo o una muestra física","Foto, boceto o muestra de referencia","Marca: marquilla, etiqueta y empaque que quieres usar"];
   const quien=[["Grandes superficies","Producción de marca propia para almacenes de cadena, con un solo proveedor desde la tela hasta el empaque."],["Grandes distribuidores","Volumen constante de vestuario y decoración para distribución, con tiempos de entrega acordados."],["Licitaciones","Participamos en licitaciones de vestuario y decoración, con producción en nuestra planta."]];
   return `<section class="band"><div class="wrap sec split pack">
     <div><span class="eyebrow" style="display:block">Servicios de confección</span><span class="pack-k" style="margin-top:12px">Paquete completo</span>
@@ -1299,12 +1298,6 @@ function serviciosCuerpo(){
     <div class="cl-types">${quien.map(([t,d])=>`<div class="srv-q"><b>${t}</b><span>${d}</span></div>`).join("")}</div></section>
   <section class="sec how"><div class="how-h"><span class="eyebrow">Cómo funciona</span><h2>Llevamos tus ideas a la realidad en ocho simples pasos</h2></div>
     <div class="steps s8">${pasos.map(([t,d])=>`<div class="step"><b>${t}</b><p>${d}</p></div>`).join("")}</div></section>
-  <section class="sec split" style="align-items:start;border-top:1px solid var(--line)">
-    <div><span class="eyebrow">Cotiza</span><h2>Qué necesitamos para cotizar</h2>
-      <p>Con estos datos te respondemos con el precio por unidad del paquete completo y la fecha de entrega. Si te falta alguno, escríbenos igual y lo definimos juntos.</p>
-      <div class="btns"><a class="btn ghost" href="#nosotros">Conocer la planta</a></div></div>
-    <div><ul class="pack-list" style="margin-top:0">${need.map(n=>`<li><span>${n}</span></li>`).join("")}</ul></div>
-  </section>
   </div>`;
 }
 function vNosotros(){
