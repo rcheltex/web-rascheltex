@@ -465,6 +465,16 @@ main{min-height:60vh}
 .hero-ph{background-image:url(img/portada-video.jpg);background-position:center 30%}
 /* Portada del inicio: textura de tela */
 .hero-tex{background:#EDEAE2 url(img/portada-velo.jpg) center/cover no-repeat}
+/* Mosaico del inicio */
+.mosaico{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,3vw,40px);max-width:1120px;padding-block:clamp(48px,7vw,104px)}
+.mosaico .mc{display:flex;flex-direction:column;gap:clamp(36px,5vw,72px)}
+.mosaico .mc.l{align-items:flex-end;padding-top:clamp(64px,11vw,150px)}
+.mosaico .mc.r{align-items:flex-start}
+.mosaico a{display:block;width:var(--w);text-decoration:none;color:var(--ink)}
+.mosaico img{display:block;width:100%;height:auto;object-fit:cover;background:var(--line-2);transition:opacity .3s}
+.mosaico a:hover img{opacity:.88}
+.mosaico span{display:block;margin-top:12px;font-size:clamp(16px,1.4vw,19px);letter-spacing:.1em}
+@media (max-width:600px){.mosaico{gap:14px}.mosaico .mc{gap:28px}.mosaico .mc.l{padding-top:56px}.mosaico a{width:100%}.mosaico span{font-size:14px;letter-spacing:.06em}}
 .hsplit{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-top:0;background:var(--surface)}
 .hsplit a{display:grid;gap:6px;justify-items:center;text-align:center;padding:clamp(20px,3vw,36px) clamp(20px,4vw,48px);text-decoration:none;transition:background .2s}
 .hsplit a+a{border-left:1px solid var(--line)}
@@ -1044,12 +1054,22 @@ function vInicio(){
   <h1 class="sr">Rascheltex: telas y confección textil en Colombia</h1>
   <section class="frame">
     <div class="nhero hero-tex" role="img" aria-label="Cortina de velo blanco con diseño tejido, colgada con aros en una varilla frente a una ventana"></div>
-    <nav class="hsplit" aria-label="Secciones principales">
-      <a href="#telas"><b>Telas</b></a>
-      <a href="#confeccion"><b>Confección</b></a>
-    </nav>
+  </section>
+  <section class="wrap mosaico" aria-label="Productos">
+    ${[MOSAICO.filter((_,i)=>i%2===0),MOSAICO.filter((_,i)=>i%2===1)].map((col,c)=>`<div class="mc ${c?"r":"l"}">${col.map(([t,href,src,ar,w,pos,alt])=>`<a href="${href}" style="--w:${w}%">
+      <img src="${src}" alt="${alt}" loading="lazy" style="aspect-ratio:${ar};object-position:${pos}"><span>${t}</span></a>`).join("")}</div>`).join("")}
   </section>`;
 }
+/* Mosaico del inicio: nombre, enlace, foto, proporción, ancho dentro de su columna (%), encuadre y descripción.
+   Se reparte en dos columnas: los pares a la izquierda y los impares a la derecha. */
+const MOSAICO=[
+  ["Cortinas","#deco-cortinas","img/cortinas-deco.jpg","16/10",100,"70% center","Sala con cortinas de velo blanco frente a un ventanal"],
+  ["Telas para cortina","#telas-cortinas","img/tela-cortina.jpg","3/4",58,"center","Detalle de tela de cortina en azul claro"],
+  ["Manteles","#deco-manteles","img/mantel.jpg","4/5",62,"center 40%","Mantel de encaje blanco sobre una mesa de comedor"],
+  ["Toldillos","#deco-toldillos","img/toldillo.jpg","4/3",100,"center 55%","Toldillo de tul amarillo sobre una cama"],
+  ["Telas de moda","#telas-moda","img/algodon-lycra-gris.jpg","3/2",82,"center","Detalle de tejido de algodón lycra gris"],
+  ["Telas industriales","#telas-industria","img/colchonera.jpg","16/10",86,"center 60%","Colchón con tela colchonera"],
+  ["Vestuario","#confeccion-vestuario","img/confeccion.jpg","4/5",60,"center","Pijama confeccionado: camiseta gris y pantalón a cuadros"]];
 
 let F;
 function resetF(line){F={line,lines:new Set(),uses:new Set(),tipos:new Set(),bases:new Set(),colors:new Set(),q:"",sort:"pop",onlyNew:false};}
