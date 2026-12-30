@@ -362,7 +362,7 @@ main{min-height:60vh}
 .tl-sec.alt .tl-ph{order:2}
 .tl-ph{aspect-ratio:4/3;background-size:cover;background-position:center;background-color:var(--line-2)}
 .tl-tx p{font-size:clamp(19px,1.8vw,24px);font-weight:300;line-height:1.45;margin-top:12px;max-width:34ch}
-.tl-mini{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:24px}
+.tl-sec>.tl-grid{grid-column:1/-1}
 .cf-sec{padding-block:clamp(28px,4vw,48px);border-top:1px solid var(--line);scroll-margin-top:24px}
 .cf-sec>.eyebrow{display:block;margin-bottom:12px}
 .cf-txt{font-size:clamp(22px,2.4vw,32px);font-weight:300;line-height:1.35;max-width:36ch}
@@ -1109,7 +1109,8 @@ function vTelas(sel){
     <div class="tl-ph ${FOTOS[ph].cls}" role="img" aria-label="${esc(FOTOS[ph].alt)}"></div>
     <div class="tl-tx"><span class="eyebrow">${t}</span><p>${txt}</p>
       ${k==="cortinas"?`<div class="btns"><a class="btn" href="#telas-cortinas">Ver las ${P.filter(p=>p.use==="Telas Cortinas").length} telas de cortina</a></div>`:""}
-      ${k==="toldillo"?`<div class="grid tl-mini">${P.filter(p=>p.use==="Tela Toldillo").map(card).join("")}</div>`:""}</div>
+      </div>
+    ${{toldillo:"Tela Toldillo",moda:"Algodón Lycra"}[k]?`<div class="grid tl-grid">${P.filter(p=>p.use==={toldillo:"Tela Toldillo",moda:"Algodón Lycra"}[k]).map(card).join("")}</div>`:""}
   </section>`;
   const una=TELAS_SEC.find(x=>x[0]===sel);
   return `<div class="wrap"><nav class="crumbs" aria-label="Ruta"><a href="#inicio">Inicio</a>/${una?`<a href="#telas">Telas</a>/<span>${una[1]}</span>`:"<span>Telas</span>"}</nav>
@@ -1133,7 +1134,7 @@ const TELAS_SEC=[
 const secDeTela=p=>p.use==="Telas Cortinas"?"cortinas":p.use==="Tela Toldillo"?"toldillo":p.line;
 /* Telas Cortinas muestra catálogo con filtros; Tela Toldillo, sus telas. Solo esas dos tienen fichas. Los demás usos solo muestran su portada. */
 const USO_CATALOGO="Telas Cortinas";
-const USOS_CON_FICHA=["Telas Cortinas","Tela Toldillo"];
+const USOS_CON_FICHA=["Telas Cortinas","Tela Toldillo","Algodón Lycra"];
 const numsOf=(ts,k)=>ts.map(p=>parseFloat(String(p[k]).replace(",","."))).filter(n=>!isNaN(n));
 const rango=a=>{const lo=Math.min(...a),hi=Math.max(...a);return (lo===hi?`${lo}`:`${lo}–${hi}`).replace(/\./g,",");};
 function applyTelas(){
@@ -1168,7 +1169,7 @@ function vFicha(p){
   CUR={p,ci:0};
   const rel=P.filter(x=>x.use===p.use&&x.id!==p.id).sort((a,b)=>(b.pop||0)-(a.pop||0)).slice(0,4);
   const lineUses=p.line==="decoracion";
-  return `<div class="wrap"><nav class="crumbs" aria-label="Ruta"><a href="#inicio">Inicio</a>/<a href="#telas">Telas</a>/<a href="#telas-${secDeTela(p)}">${secDeTela(p)==="cortinas"?"Cortinas":"Toldillo"}</a>/<span>${esc(p.name)}</span></nav>
+  return `<div class="wrap"><nav class="crumbs" aria-label="Ruta"><a href="#inicio">Inicio</a>/<a href="#telas">Telas</a>/<a href="#telas-${secDeTela(p)}">${(TELAS_SEC.find(x=>x[0]===secDeTela(p))||[,"Telas"])[1]}</a>/<span>${esc(p.name)}</span></nav>
   <article class="pd"><h1>${esc(p.name)}</h1><div class="coll">${esc(LINE_NAME[p.line])} · ${esc(p.use)}</div>
     <div class="gal"><div class="main" id="gmain"><span class="tag" id="gtag">Ilustración · foto real pendiente</span></div>
       <div class="thumbs"><button class="arr" type="button" id="tp" aria-label="Anterior">‹</button><div class="row" id="trow">${phThumbs(p)}${p.colors.map((c,i)=>`<button class="t" type="button" data-i="${i}" style="${bgi(img(p,i,140))}" aria-label="${esc(c.label)}"></button>`).join("")}</div><button class="arr" type="button" id="tn" aria-label="Siguiente">›</button></div>
