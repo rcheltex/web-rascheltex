@@ -610,7 +610,7 @@ main{min-height:60vh}
         <p>Manufactura textil integrada desde 1973. Telas para decoración, industria y moda, y confección de vestuario y hogar.</p>
       </div>
       <div><h6>Telas</h6><a href="#telas-cortinas">Cortinas</a><a href="#telas-toldillo">Toldillo</a><a href="#telas-industria">Industria</a><a href="#telas-moda">Moda</a></div>
-      <div><h6>Confección</h6><a href="#confeccion-vestuario">Vestuario</a><a href="#confeccion-deco">Deco</a><a href="#confeccion-servicios">Servicios de confección</a></div>
+      <div><h6>Confección</h6><a href="#confeccion-deco">Deco</a><a href="#confeccion-servicios">Servicios de confección</a></div>
       <div><h6>Empresa</h6><a href="#nosotros">Quiénes somos</a><a href="#contacto">Contacto</a><a href="#politicas">Políticas</a></div>
     </div>
     <div class="bot"><span>© 2026 Rascheltex International · Bogotá, Colombia</span><span>Los colores en pantalla pueden variar respecto a la tela real.</span></div>
@@ -677,7 +677,6 @@ const TREE = {
     moda:{name:"Moda",uses:["Algodón Lycra","Microfibra","Tull","Encajes"],blurb:"Tejidos para confección de ropa interior, deportiva y exterior."}
   },
   confeccion:{
-    vestuario:{name:"Vestuario",uses:["Ropa Interior","Pijamas"]},
     deco:{name:"Deco",uses:["Cortinas","Manteles","Toldillos"]},
     servicios:{name:"Servicios de confección",uses:["Paquete completo","Licitaciones"]}
   }
@@ -1081,8 +1080,7 @@ const MOSAICO=[
   ["Manteles","#deco-manteles","img/mantel.jpg","4/5",62,"center 40%","Mantel de encaje blanco sobre una mesa de comedor"],
   ["Toldillos","#deco-toldillos","img/toldillo.jpg","4/3",100,"center 55%","Toldillo de tul amarillo sobre una cama"],
   ["Telas de moda","#telas-moda","img/algodon-lycra-gris.jpg","3/2",82,"center","Detalle de tejido de algodón lycra gris"],
-  ["Telas industriales","#telas-industria","img/colchonera.jpg","16/10",86,"center 60%","Colchón con tela colchonera"],
-  ["Vestuario","#confeccion-vestuario","img/confeccion.jpg","4/5",60,"center","Pijama confeccionado: camiseta gris y pantalón a cuadros"]];
+  ["Telas industriales","#telas-industria","img/colchonera.jpg","16/10",86,"center 60%","Colchón con tela colchonera"]];
 
 let F;
 function resetF(line){F={line,lines:new Set(),uses:new Set(),tipos:new Set(),bases:new Set(),colors:new Set(),q:"",sort:"pop",onlyNew:false};}
@@ -1219,16 +1217,14 @@ function bindFicha(){
 }
 
 function vConfeccion(sel){
-  const vest=`<section class="cf-sec" id="cf-vestuario"><span class="eyebrow">Vestuario</span><p class="cf-txt">Confeccionamos prendas en algodón y microfibra para grandes superficies y distribuidores.</p></section>`;
-  const PARTES={vestuario:["Vestuario",()=>vest],deco:["Deco",()=>decoCortinas()+decoManteles()+decoToldillos()],
+  const PARTES={deco:["Deco",()=>decoCortinas()+decoManteles()+decoToldillos()],
     cortinas:["Cortinas",decoCortinas],manteles:["Manteles",decoManteles],toldillos:["Toldillos",decoToldillos],servicios:["Servicios de confección",serviciosCuerpo]};
   const una=PARTES[sel];
   if(una)return `<div class="wrap"><nav class="crumbs"><a href="#inicio">Inicio</a>/<a href="#confeccion">Confección</a>/<span>${una[0]}</span></nav>
   <div class="cat-h"><div><h1>${una[0]}</h1></div></div>${sel==="servicios"?`</div>${una[1]()}`:`${una[1]()}</div>`}`;
   return `<div class="wrap"><nav class="crumbs"><a href="#inicio">Inicio</a>/<span>Confección</span></nav>
   <div class="cat-h"><div><h1>Confección</h1></div></div>
-  <div class="dnav"><a class="chip" href="#confeccion-vestuario">Vestuario</a><a class="chip" href="#deco-cortinas">Cortinas</a><a class="chip" href="#deco-manteles">Manteles</a><a class="chip" href="#deco-toldillos">Toldillos</a><a class="chip" href="#confeccion-servicios">Servicios de confección</a></div>
-  ${vest}
+  <div class="dnav"><a class="chip" href="#deco-cortinas">Cortinas</a><a class="chip" href="#deco-manteles">Manteles</a><a class="chip" href="#deco-toldillos">Toldillos</a><a class="chip" href="#confeccion-servicios">Servicios de confección</a></div>
   <div id="cf-deco">${PARTES.deco[1]()}</div>
   </div>
   <div id="cf-servicios" style="scroll-margin-top:24px">${serviciosCuerpo()}</div>`;
@@ -1471,6 +1467,7 @@ function route(){
     if(p){app.innerHTML=vFicha(p);after=bindFicha;}else{location.hash="#telas";return;}}
   else if(h.startsWith("c-")){const p=PC.find(x=>x.id===h.slice(2));
     if(p&&p.cat==="manteles"){app.innerHTML=vFichaC(p);after=bindFicha;}else{location.hash=p?"#deco-"+p.cat:"#confeccion";return;}}
+  else if(h==="confeccion-vestuario"){location.hash="#confeccion";return;}
   else if(h.startsWith("confeccion")||h.startsWith("deco-")){app.innerHTML=vConfeccion(h.replace(/^(confeccion|deco)-?/,"")||null);}
   else if(h==="nosotros"){app.innerHTML=vNosotros();after=bindGal;}
   else if(h==="contacto"){app.innerHTML=vContacto();}
