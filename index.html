@@ -700,6 +700,7 @@ const FOTOS={
   lycra:{cls:"ph-lycra",url:"img/algodon-lycra-gris.jpg",pos:"center",tag:"Foto de referencia",alt:"Detalle de tejido de algodón lycra gris jaspeado"},
   mantel:{cls:"ph-mantel",url:"img/mantel.jpg",pos:"center 55%",tag:"Foto de referencia",alt:"Foto de mantel de encaje sobre una mesa"},
   toldillo:{cls:"ph-toldillo",url:"img/toldillo.jpg",pos:"center 60%",tag:"Foto de referencia",alt:"Toldillo de tul amarillo colgado sobre una cama"},
+  malla:{cls:"ph-malla",url:"img/malla-industrial.jpg",pos:"center",tag:"",alt:"Malla industrial azul de tejido de punto con perforaciones"},
   tela1:{cls:"ph-tela1",url:"img/tela-1.jpg",pos:"center",tag:"Foto provisional",alt:"Foto de tela en color durazno"},
   tela2:{cls:"ph-tela2",url:"img/tela-2.jpg",pos:"center",tag:"Foto provisional",alt:"Foto de tela en color rosa palo"}
 };
@@ -1080,7 +1081,7 @@ const MOSAICO=[
   ["Manteles","#deco-manteles","img/mantel.jpg","4/5",62,"center 40%","Mantel de encaje blanco sobre una mesa de comedor"],
   ["Toldillos","#deco-toldillos","img/toldillo.jpg","4/3",100,"center 55%","Toldillo de tul amarillo sobre una cama"],
   ["Telas de moda","#telas-moda","img/algodon-lycra-gris.jpg","3/2",82,"center","Detalle de tejido de algodón lycra gris"],
-  ["Telas industriales","#telas-industria","img/colchonera.jpg","16/10",86,"center 60%","Colchón con tela colchonera"]];
+  ["Telas industriales","#telas-industria","img/malla-industrial.jpg","1/1",72,"center","Malla industrial azul de tejido de punto"]];
 
 let F;
 function resetF(line){F={line,lines:new Set(),uses:new Set(),tipos:new Set(),bases:new Set(),colors:new Set(),q:"",sort:"pop",onlyNew:false};}
@@ -1126,7 +1127,7 @@ function vCatalogo(){
 const TELAS_SEC=[
   ["cortinas","Cortinas","Telas lavables para cortina con alta solidez a la luz, incluyendo muselinas, opalinas y Jacquard.","velo"],
   ["toldillo","Toldillo","Telas para toldillo que ofrecen protección efectiva, disponibles en 9 colores en versiones con o sin permetrina.","toldillo"],
-  ["industria","Industria","Telas industriales con múltiples aplicaciones en la manufactura de diversos productos, incluyendo colchones, esponjillas, prendas deportivas, zapatos y muebles, entre otros.","tela1"],
+  ["industria","Industria","Telas industriales con múltiples aplicaciones en la manufactura de diversos productos, incluyendo colchones, esponjillas, prendas deportivas, zapatos y muebles, entre otros.","malla"],
   ["moda","Moda","Producimos telas de algodón y microfibra, así como tul y encajes, para la confección de vestuario.","lycra"]];
 /* Ruta de la sección de Telas de cada tela (fichas, migas) */
 const secDeTela=p=>p.use==="Telas Cortinas"?"cortinas":p.use==="Tela Toldillo"?"toldillo":p.line;
