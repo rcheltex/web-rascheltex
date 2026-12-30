@@ -1104,16 +1104,17 @@ function catalogBlock(){
   <div class="ctl"><span id="n"></span><button type="button" class="clear" id="clear">Borrar filtros</button></div>
   <div class="cgrid"><div class="grid" id="grid"></div></div>`;
 }
-function vTelas(){
+function vTelas(sel){
   const bloque=([k,t,txt,ph],i)=>`<section class="tl-sec${i%2?" alt":""}" id="tl-${k}">
     <div class="tl-ph ${FOTOS[ph].cls}" role="img" aria-label="${esc(FOTOS[ph].alt)}"></div>
     <div class="tl-tx"><span class="eyebrow">${t}</span><p>${txt}</p>
       ${k==="cortinas"?`<div class="btns"><a class="btn" href="#telas-cortinas">Ver las ${P.filter(p=>p.use==="Telas Cortinas").length} telas de cortina</a></div>`:""}
       ${k==="toldillo"?`<div class="grid tl-mini">${P.filter(p=>p.use==="Tela Toldillo").map(card).join("")}</div>`:""}</div>
   </section>`;
-  return `<div class="wrap"><nav class="crumbs" aria-label="Ruta"><a href="#inicio">Inicio</a>/<span>Telas</span></nav>
-  <div class="cat-h"><div><h1>Telas</h1></div></div>
-  ${TELAS_SEC.map(bloque).join("")}</div>`;
+  const una=TELAS_SEC.find(x=>x[0]===sel);
+  return `<div class="wrap"><nav class="crumbs" aria-label="Ruta"><a href="#inicio">Inicio</a>/${una?`<a href="#telas">Telas</a>/<span>${una[1]}</span>`:"<span>Telas</span>"}</nav>
+  <div class="cat-h"><div><h1>${una?una[1]:"Telas"}</h1></div></div>
+  ${(una?[una]:TELAS_SEC).map(bloque).join("")}</div>`;
 }
 /* Catálogo de telas de cortina, con buscador y filtros */
 function vCatalogo(){
@@ -1216,12 +1217,18 @@ function bindFicha(){
   setColor(0);if(CUR.p.photo)showPhoto(CUR.p.photo);
 }
 
-function vConfeccion(){
+function vConfeccion(sel){
+  const vest=`<section class="cf-sec" id="cf-vestuario"><span class="eyebrow">Vestuario</span><p class="cf-txt">Confeccionamos prendas en algodón y microfibra para grandes superficies y distribuidores.</p></section>`;
+  const PARTES={vestuario:["Vestuario",()=>vest],deco:["Deco",()=>decoCortinas()+decoManteles()+decoToldillos()],
+    cortinas:["Cortinas",decoCortinas],manteles:["Manteles",decoManteles],toldillos:["Toldillos",decoToldillos],servicios:["Servicios de confección",serviciosCuerpo]};
+  const una=PARTES[sel];
+  if(una)return `<div class="wrap"><nav class="crumbs"><a href="#inicio">Inicio</a>/<a href="#confeccion">Confección</a>/<span>${una[0]}</span></nav>
+  <div class="cat-h"><div><h1>${una[0]}</h1></div></div>${sel==="servicios"?`</div>${una[1]()}`:`${una[1]()}</div>`}`;
   return `<div class="wrap"><nav class="crumbs"><a href="#inicio">Inicio</a>/<span>Confección</span></nav>
   <div class="cat-h"><div><h1>Confección</h1></div></div>
   <div class="dnav"><a class="chip" href="#confeccion-vestuario">Vestuario</a><a class="chip" href="#deco-cortinas">Cortinas</a><a class="chip" href="#deco-manteles">Manteles</a><a class="chip" href="#deco-toldillos">Toldillos</a><a class="chip" href="#confeccion-servicios">Servicios de confección</a></div>
-  <section class="cf-sec" id="cf-vestuario"><span class="eyebrow">Vestuario</span><p class="cf-txt">Confeccionamos prendas en algodón y microfibra para grandes superficies y distribuidores.</p></section>
-  <div id="cf-deco">${decoCortinas()}${decoManteles()}${decoToldillos()}</div>
+  ${vest}
+  <div id="cf-deco">${PARTES.deco[1]()}</div>
   </div>
   <div id="cf-servicios" style="scroll-margin-top:24px">${serviciosCuerpo()}</div>`;
 }
@@ -1457,14 +1464,13 @@ function route(){
   let after=null,ancla=null;
   if(h==="inicio"||h===""){app.innerHTML=vInicio();after=bindMosaico;}
   else if(h==="telas-cortinas"){if(PENDING_Q||PENDING_TIPO){resetF("cortinas");if(PENDING_TIPO)F.tipos.add(PENDING_TIPO);if(PENDING_Q)F.q=PENDING_Q;}PENDING_USE=PENDING_Q=PENDING_TIPO=null;app.innerHTML=vCatalogo();after=bindTelas;}
-  else if(h==="telas"||h.startsWith("telas-")){PENDING_USE=PENDING_Q=PENDING_TIPO=null;app.innerHTML=vTelas();
-    const sec={decoracion:"cortinas"}[h.slice(6)]||h.slice(6);if(sec)ancla="tl-"+sec;}
+  else if(h==="telas-decoracion"){location.hash="#telas-cortinas";return;}
+  else if(h==="telas"||h.startsWith("telas-")){PENDING_USE=PENDING_Q=PENDING_TIPO=null;app.innerHTML=vTelas(h.slice(6)||null);}
   else if(h.startsWith("p-")){const p=P.find(x=>x.id===h.slice(2));if(p&&!USOS_CON_FICHA.includes(p.use)){location.hash="#telas-"+secDeTela(p);return;}
     if(p){app.innerHTML=vFicha(p);after=bindFicha;}else{location.hash="#telas";return;}}
   else if(h.startsWith("c-")){const p=PC.find(x=>x.id===h.slice(2));
     if(p&&p.cat==="manteles"){app.innerHTML=vFichaC(p);after=bindFicha;}else{location.hash=p?"#deco-"+p.cat:"#confeccion";return;}}
-  else if(h.startsWith("confeccion")||h.startsWith("deco-")){app.innerHTML=vConfeccion();
-    ancla={"confeccion-vestuario":"cf-vestuario","confeccion-deco":"deco-cortinas","confeccion-servicios":"cf-servicios"}[h]||(h.startsWith("deco-")?h:null);}
+  else if(h.startsWith("confeccion")||h.startsWith("deco-")){app.innerHTML=vConfeccion(h.replace(/^(confeccion|deco)-?/,"")||null);}
   else if(h==="nosotros"){app.innerHTML=vNosotros();after=bindGal;}
   else if(h==="contacto"){app.innerHTML=vContacto();}
   else if(h==="politicas"){app.innerHTML=vPoliticas();}
