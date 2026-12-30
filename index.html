@@ -464,17 +464,20 @@ main{min-height:60vh}
 /* Portada principal: imagen de respaldo del video (primer cuadro) */
 .hero-ph{background-image:url(img/portada-video.jpg);background-position:center 30%}
 /* Portada del inicio: textura de tela */
-.hero-tex{background:#EDEAE2 url(img/portada-velo.jpg) center/cover no-repeat}
+.hero-tex{background:#E9E4DC url(img/portada-comedor.jpg) center 55%/cover no-repeat}
 /* Mosaico del inicio */
 .mosaico{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,3vw,40px);max-width:1120px;padding-block:clamp(48px,7vw,104px)}
 .mosaico .mc{display:flex;flex-direction:column;gap:clamp(36px,5vw,72px)}
 .mosaico .mc.l{align-items:flex-end;padding-top:clamp(64px,11vw,150px)}
 .mosaico .mc.r{align-items:flex-start}
-.mosaico a{display:block;width:var(--w);text-decoration:none;color:var(--ink)}
-.mosaico img{display:block;width:100%;height:auto;object-fit:cover;background:var(--line-2);transition:opacity .3s}
-.mosaico a:hover img{opacity:.88}
-.mosaico span{display:block;margin-top:12px;font-size:clamp(16px,1.4vw,19px);letter-spacing:.1em}
-@media (max-width:600px){.mosaico{gap:14px}.mosaico .mc{gap:28px}.mosaico .mc.l{padding-top:56px}.mosaico a{width:100%}.mosaico span{font-size:14px;letter-spacing:.06em}}
+.mosaico a{display:block;width:var(--w);text-decoration:none;color:var(--ink);transform:translate3d(calc(var(--mx,0)*var(--d)),calc(var(--my,0)*var(--d)),0);transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.mosaico .fr{display:block;overflow:hidden;margin:0}
+.mosaico img{display:block;width:100%;height:auto;object-fit:cover;background:var(--line-2);transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.mosaico a:hover img,.mosaico a:focus-visible img{transform:scale(1.06)}
+.mosaico span:not(.fr){display:block;margin-top:12px;font-size:clamp(16px,1.4vw,19px);letter-spacing:.1em;transition:letter-spacing .5s}
+.mosaico a:hover span:not(.fr){letter-spacing:.16em}
+@media (prefers-reduced-motion:reduce){.mosaico a,.mosaico img,.mosaico span{transition:none}.mosaico a{transform:none}.mosaico a:hover img{transform:none}}
+@media (max-width:600px){.mosaico{gap:14px}.mosaico .mc{gap:28px}.mosaico .mc.l{padding-top:56px}.mosaico a{width:100%}.mosaico span:not(.fr){font-size:14px;letter-spacing:.06em}}
 .hsplit{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-top:0;background:var(--surface)}
 .hsplit a{display:grid;gap:6px;justify-items:center;text-align:center;padding:clamp(20px,3vw,36px) clamp(20px,4vw,48px);text-decoration:none;transition:background .2s}
 .hsplit a+a{border-left:1px solid var(--line)}
@@ -1053,12 +1056,22 @@ function vInicio(){
   return `
   <h1 class="sr">Rascheltex: telas y confección textil en Colombia</h1>
   <section class="frame">
-    <div class="nhero hero-tex" role="img" aria-label="Cortina de velo blanco con diseño tejido, colgada con aros en una varilla frente a una ventana"></div>
+    <div class="nhero hero-tex" role="img" aria-label="Comedor con mantel estampado de hojas de ginkgo y cortinas de velo blanco frente a un ventanal con montañas"></div>
   </section>
   <section class="wrap mosaico" aria-label="Productos">
-    ${[MOSAICO.filter((_,i)=>i%2===0),MOSAICO.filter((_,i)=>i%2===1)].map((col,c)=>`<div class="mc ${c?"r":"l"}">${col.map(([t,href,src,ar,w,pos,alt])=>`<a href="${href}" style="--w:${w}%">
-      <img src="${src}" alt="${alt}" loading="lazy" style="aspect-ratio:${ar};object-position:${pos}"><span>${t}</span></a>`).join("")}</div>`).join("")}
+    ${[MOSAICO.filter((_,i)=>i%2===0),MOSAICO.filter((_,i)=>i%2===1)].map((col,c)=>`<div class="mc ${c?"r":"l"}">${col.map(([t,href,src,ar,w,pos,alt],i)=>`<a href="${href}" style="--w:${w}%;--d:${[14,26,20,32][(i+c)%4]}px">
+      <span class="fr"><img src="${src}" alt="${alt}" loading="lazy" style="aspect-ratio:${ar};object-position:${pos}"></span><span>${t}</span></a>`).join("")}</div>`).join("")}
   </section>`;
+}
+/* Movimiento del mosaico: el mouse sobre la página desplaza las fotos levemente (solo con mouse y sin "reducir movimiento") */
+function bindMosaico(){
+  const m=document.querySelector(".mosaico");
+  if(!m||!matchMedia("(hover:hover) and (pointer:fine)").matches||matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+  let raf=0;
+  const mover=e=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>{if(!m.isConnected)return;
+    m.style.setProperty("--mx",(e.clientX/innerWidth*2-1).toFixed(3));m.style.setProperty("--my",(e.clientY/innerHeight*2-1).toFixed(3));});};
+  document.addEventListener("mousemove",mover);
+  addEventListener("hashchange",()=>document.removeEventListener("mousemove",mover),{once:true});
 }
 /* Mosaico del inicio: nombre, enlace, foto, proporción, ancho dentro de su columna (%), encuadre y descripción.
    Se reparte en dos columnas: los pares a la izquierda y los impares a la derecha. */
@@ -1439,7 +1452,7 @@ function route(){
   document.querySelectorAll(".nav [data-nav]").forEach(a=>a.classList.toggle("on",h.startsWith(a.dataset.nav)));
   $("#btnProd").classList.toggle("on",/^(telas|confeccion|deco-|p-|c-)/.test(h));
   let after=null,ancla=null;
-  if(h==="inicio"||h===""){app.innerHTML=vInicio();}
+  if(h==="inicio"||h===""){app.innerHTML=vInicio();after=bindMosaico;}
   else if(h==="telas-cortinas"){if(PENDING_Q||PENDING_TIPO){resetF("cortinas");if(PENDING_TIPO)F.tipos.add(PENDING_TIPO);if(PENDING_Q)F.q=PENDING_Q;}PENDING_USE=PENDING_Q=PENDING_TIPO=null;app.innerHTML=vCatalogo();after=bindTelas;}
   else if(h==="telas"||h.startsWith("telas-")){PENDING_USE=PENDING_Q=PENDING_TIPO=null;app.innerHTML=vTelas();
     const sec={decoracion:"cortinas"}[h.slice(6)]||h.slice(6);if(sec)ancla="tl-"+sec;}
@@ -1451,7 +1464,7 @@ function route(){
   else if(h==="nosotros"){app.innerHTML=vNosotros();after=bindGal;}
   else if(h==="contacto"){app.innerHTML=vContacto();}
   else if(h==="politicas"){app.innerHTML=vPoliticas();}
-  else{app.innerHTML=vInicio();}
+  else{app.innerHTML=vInicio();after=bindMosaico;}
   /* Las rutas de sección abren la página y bajan a su parte */
   const el=ancla&&document.getElementById(ancla);el?el.scrollIntoView():window.scrollTo(0,0);
   const h1=app.querySelector("h1:not(.sr)"),nombre={nosotros:"Quiénes somos"}[h]||(h1&&h1.textContent.trim());
