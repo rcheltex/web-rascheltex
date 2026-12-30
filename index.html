@@ -1252,6 +1252,7 @@ function decoCortinas(){
   </section>`;
 }
 function decoManteles(){
+  const items=PC.filter(p=>p.cat==="manteles");
   const FORMA_SVG={Rectangular:'<rect x="2" y="7" width="26" height="16" rx="1"/>',Cuadrado:'<rect x="5" y="5" width="20" height="20" rx="1"/>',Redondo:'<circle cx="15" cy="15" r="11"/>'};
   return `<section class="sec" id="deco-manteles" style="scroll-margin-top:24px">
     <div class="mt-hero">
@@ -1260,6 +1261,8 @@ function decoManteles(){
       </div>
       <div class="mt-ph" role="img" aria-label="Mantel de encaje blanco sobre una mesa de comedor con flores"></div>
     </div>
+    <div class="cl-sub"><h3>Elige tu mantel</h3><span class="n" style="color:var(--stone)">${items.length} ${items.length===1?"producto":"productos"}</span></div>
+    <div class="grid">${items.map(cardC).join("")}</div>
   </section>`;
 }
 function decoToldillos(){
@@ -1458,7 +1461,8 @@ function route(){
     const sec={decoracion:"cortinas"}[h.slice(6)]||h.slice(6);if(sec)ancla="tl-"+sec;}
   else if(h.startsWith("p-")){const p=P.find(x=>x.id===h.slice(2));if(p&&!USOS_CON_FICHA.includes(p.use)){location.hash="#telas-"+secDeTela(p);return;}
     if(p){app.innerHTML=vFicha(p);after=bindFicha;}else{location.hash="#telas";return;}}
-  else if(h.startsWith("c-")){const p=PC.find(x=>x.id===h.slice(2));location.hash=p?"#deco-"+p.cat:"#confeccion";return;}
+  else if(h.startsWith("c-")){const p=PC.find(x=>x.id===h.slice(2));
+    if(p&&p.cat==="manteles"){app.innerHTML=vFichaC(p);after=bindFicha;}else{location.hash=p?"#deco-"+p.cat:"#confeccion";return;}}
   else if(h.startsWith("confeccion")||h.startsWith("deco-")){app.innerHTML=vConfeccion();
     ancla={"confeccion-vestuario":"cf-vestuario","confeccion-deco":"deco-cortinas","confeccion-servicios":"cf-servicios"}[h]||(h.startsWith("deco-")?h:null);}
   else if(h==="nosotros"){app.innerHTML=vNosotros();after=bindGal;}
