@@ -15,6 +15,5 @@ Sitio de Rascheltex: catálogo de telas (decoración, industria y moda) y confec
 
 ## Datos pendientes
 
-- Número de WhatsApp de ventas: constante `WHATSAPP` en `index.html`.
 - Textos de las políticas: función `vPoliticas` en `index.html`.
 - Referencias "Por asignar" y fotos reales de las telas.
